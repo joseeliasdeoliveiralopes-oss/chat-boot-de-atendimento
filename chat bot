@@ -1,0 +1,81 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    char nome[30], idade[5], telefone[15];
+    char pergunta[10], pergunta2[10];
+
+    printf("Seja bem-vindo ao chat bot!\n");
+
+    printf("Nome e sobrenome: ");
+    scanf(" %[^\n]", nome);
+
+    printf("Digite sua idade: ");
+    scanf("%s", idade);
+
+    printf("Digite seu telefone: ");
+    scanf("%s", telefone);
+
+    printf("\nComo posso ajudar voce?\n");
+    printf("1 - Problemas financeiros\n");
+    printf("2 - Problemas de saude\n");
+    printf("3 - Outros problemas\n");
+    printf("Escolha: ");
+    scanf("%s", pergunta);
+
+    if (strcmp(pergunta, "1") == 0) {
+        printf("\nVoce escolheu problema financeiro.\n");
+        printf("1 - Falar com um atendente\n");
+        printf("2 - Falar com um gerente\n");
+        printf("Escolha: ");
+        scanf("%s", pergunta2);
+
+        if (strcmp(pergunta2, "1") == 0) {
+            printf("Voce sera atendido por um atendente.\n");
+        } else if (strcmp(pergunta2, "2") == 0) {
+            printf("Voce sera atendido por um gerente.\n");
+        } else {
+            printf("Desculpe, nao consegui entender sua escolha.\n");
+        }
+    }
+    else if (strcmp(pergunta, "2") == 0) {
+        printf("\nVoce escolheu problema de saude.\n");
+        printf("1 - Dores de cabeca\n");
+        printf("2 - Dores no corpo\n");
+        printf("3 - Febre\n");
+        printf("4 - Outros sintomas\n");
+        printf("Escolha: ");
+        scanf("%s", pergunta2);
+
+        if (strcmp(pergunta2, "1") == 0) {
+            printf("Recomendacao: Paracetamol ou Dipirona.\n");
+        } else if (strcmp(pergunta2, "2") == 0) {
+            printf("Recomendacao: Ibuprofeno ou Naproxeno.\n");
+        } else if (strcmp(pergunta2, "3") == 0) {
+            printf("Recomendacao: Paracetamol, Dipirona, Ibuprofeno ou Naproxeno.\n");
+        } else if (strcmp(pergunta2, "4") == 0) {
+            printf("Recomendacao: Consultar um medico.\n");
+        } else {
+            printf("Desculpe, nao consegui entender sua escolha.\n");
+        }
+    }
+    else if (strcmp(pergunta, "3") == 0) {
+        printf("\nVoce escolheu outros problemas.\n");
+        printf("Um atendente entrara em contato.\n");
+    }
+    else {
+        printf("Desculpe, nao consegui entender sua escolha.\n");
+    }
+
+    printf("\nDeseja reiniciar o atendimento? (sim/nao): ");
+    scanf("%s", pergunta);
+
+    if (strcmp(pergunta, "sim") == 0) {
+        main();
+    } else {
+        printf("Obrigado por usar nosso chat bot!\n");
+    }
+
+    return 0;
+}
